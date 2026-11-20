@@ -27,4 +27,9 @@ public partial class RemindersView : ContentPage
 			await _viewModel.SaveReminderCommand.ExecuteAsync(reminder);
 		}
 	}
+
+	private async void OnSettingsClicked(object? sender, EventArgs e)
+	{
+		await Shell.Current.GoToAsync(nameof(SettingsView));
+	}
 }

@@ -4,14 +4,23 @@
 
     <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <Color x:Key="Primary">#25666B</Color>
+    <Color x:Key="PrimaryDark">#25666B</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Secondary">#8ACACF</Color>
+    <Color x:Key="SecondaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Tertiary">#3C4954</Color>
 
-    <Color x:Key="White">White</Color>
+    <Color x:Key="ThemeLightBackground">#F7F5FC</Color>
+    <Color x:Key="ThemeLightSurface">#FFFFFF</Color>
+    <Color x:Key="ThemeLightText">#241A38</Color>
+    <Color x:Key="ThemeLightMutedText">#514763</Color>
+    <Color x:Key="ThemeLightBorder">#D8D1E4</Color>
+    <Color x:Key="ThemeDarkBackground">#3C4954</Color>
+    <Color x:Key="ThemeDarkSurface">#25666B</Color>
+    <Color x:Key="ThemeDarkAccent">#8ACACF</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Magenta">#D600AA</Color>
     <Color x:Key="MidnightBlue">#190649</Color>

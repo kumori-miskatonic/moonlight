@@ -5,10 +5,6 @@ using Moonlight.App.ViewModels;
 using Moonlight.App.Views;
 using Plugin.LocalNotification;
 
-#if MAUI_DEVFLOW
-using Microsoft.Maui.DevFlow.Agent;
-#endif
-
 namespace Moonlight.App;
 
 public static class MauiProgram
@@ -25,15 +21,14 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-#if MAUI_DEVFLOW
-		builder.AddMauiDevFlowAgent();
-#endif
-
 		var databasePath = Path.Combine(FileSystem.AppDataDirectory, "moonlight.db3");
 		builder.Services.AddSingleton(_ => new SQLiteDatabase(databasePath));
+		builder.Services.AddSingleton<Services.IThemeService, Services.ThemeService>();
 		builder.Services.AddSingleton<IReminderNotificationService, ReminderNotificationService>();
 		builder.Services.AddTransient<RemindersViewModel>();
 		builder.Services.AddTransient<RemindersView>();
+		builder.Services.AddTransient<SettingsViewModel>();
+		builder.Services.AddTransient<SettingsView>();
 		builder.Services.AddTransient<AppShell>();
 
 #if DEBUG

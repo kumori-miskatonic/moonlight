@@ -5,7 +5,10 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 	x:DataType="RemindersViewModel"
 	Title="Reminders"
-	Background="{AppThemeBinding Light=#F7F5FC, Dark=#17151D}">
+	Background="{AppThemeBinding Light={StaticResource ThemeLightBackground}, Dark={StaticResource ThemeDarkBackground}}">
+	<ContentPage.ToolbarItems>
+		<ToolbarItem Text="Settings" Order="Primary" Clicked="OnSettingsClicked" />
+	</ContentPage.ToolbarItems>
 	<Grid
 		Padding="20,18"
 		RowDefinitions="Auto,Auto,Auto,*"
@@ -15,26 +18,26 @@
 				Text="Reminders"
 				FontAttributes="Bold"
 				FontSize="32"
-				TextColor="{AppThemeBinding Light=#241A38, Dark=#F7F3FF}"
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 				SemanticProperties.HeadingLevel="Level1" />
 			<Label
 				Text="One step at a time. Allow notifications for timed alerts on this device."
 				FontSize="16"
-				TextColor="{AppThemeBinding Light=#514763, Dark=#D1C9DC}" />
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 		</VerticalStackLayout>
 
 		<Border
 			Grid.Row="1"
 			Padding="16"
-			Background="{AppThemeBinding Light=#FFFFFF, Dark=#24212B}"
-			Stroke="{AppThemeBinding Light=#D8D1E4, Dark=#494452}"
+			Background="{AppThemeBinding Light={StaticResource ThemeLightSurface}, Dark={StaticResource ThemeDarkSurface}}"
+			Stroke="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource ThemeDarkAccent}}"
 			StrokeShape="RoundRectangle 16">
 			<VerticalStackLayout Spacing="12">
 				<Label
 					Text="Add a reminder"
 					FontAttributes="Bold"
 					FontSize="21"
-					TextColor="{AppThemeBinding Light=#241A38, Dark=#F7F3FF}"
+					TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 					SemanticProperties.HeadingLevel="Level2" />
 				<Entry
 					AutomationId="ReminderTextEntry"
@@ -42,7 +45,7 @@
 					Placeholder="What would you like to remember?"
 					MaxLength="300"
 					FontSize="18"
-					PlaceholderColor="{AppThemeBinding Light=#6B6475, Dark=#D1C9DC}"
+					PlaceholderColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}"
 					ReturnType="Done"
 					SemanticProperties.Description="Reminder details" />
 				<Grid ColumnDefinitions="*,*" ColumnSpacing="12">
@@ -50,7 +53,7 @@
 						<Label
 							Text="Date"
 							FontSize="15"
-							TextColor="{AppThemeBinding Light=#514763, Dark=#D1C9DC}" />
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 						<DatePicker
 							AutomationId="ReminderDatePicker"
 							Date="{Binding DueDate}"
@@ -62,7 +65,7 @@
 						<Label
 							Text="Time"
 							FontSize="15"
-							TextColor="{AppThemeBinding Light=#514763, Dark=#D1C9DC}" />
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 						<TimePicker
 							AutomationId="ReminderTimePicker"
 							Time="{Binding DueTime}"
@@ -79,7 +82,7 @@
 							Text="Important"
 							FontSize="16"
 							VerticalTextAlignment="Center"
-							TextColor="{AppThemeBinding Light=#241A38, Dark=#F7F3FF}" />
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
 					</HorizontalStackLayout>
 					<Button
 						Grid.Column="1"
@@ -100,7 +103,7 @@
 				Text="{Binding StatusMessage}"
 				FontSize="15"
 				VerticalTextAlignment="Center"
-				TextColor="{AppThemeBinding Light=#514763, Dark=#D1C9DC}" />
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 			<ActivityIndicator
 				Grid.Column="1"
 				IsRunning="{Binding IsBusy}"
@@ -124,12 +127,12 @@
 						FontAttributes="Bold"
 						FontSize="21"
 						HorizontalTextAlignment="Center"
-						TextColor="{AppThemeBinding Light=#241A38, Dark=#F7F3FF}" />
+						TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
 					<Label
 						Text="Add a reminder above. You can change it or mark it done anytime."
 						FontSize="16"
 						HorizontalTextAlignment="Center"
-						TextColor="{AppThemeBinding Light=#514763, Dark=#D1C9DC}" />
+						TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 				</VerticalStackLayout>
 			</CollectionView.EmptyView>
 			<CollectionView.ItemTemplate>
@@ -137,8 +140,8 @@
 					<Border
 						Margin="0,0,0,10"
 						Padding="12"
-						Background="{AppThemeBinding Light=#FFFFFF, Dark=#24212B}"
-						Stroke="{AppThemeBinding Light=#D8D1E4, Dark=#494452}"
+						Background="{AppThemeBinding Light={StaticResource ThemeLightSurface}, Dark={StaticResource ThemeDarkSurface}}"
+						Stroke="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource ThemeDarkAccent}}"
 						StrokeShape="RoundRectangle 14">
 						<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
 							<CheckBox
@@ -153,18 +156,18 @@
 									FontAttributes="Bold"
 									FontSize="18"
 									LineBreakMode="WordWrap"
-									TextColor="{AppThemeBinding Light=#241A38, Dark=#F7F3FF}"
+									TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 									SemanticProperties.HeadingLevel="Level3" />
 								<Label
 									Text="{Binding Due, StringFormat='Due {0:g}'}"
 									FontSize="15"
-									TextColor="{AppThemeBinding Light=#514763, Dark=#D1C9DC}" />
+									TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 								<Label
 									Text="Important"
 									IsVisible="{Binding IsImportant}"
 									FontAttributes="Bold"
 									FontSize="14"
-									TextColor="{AppThemeBinding Light=#8A3D12, Dark=#FFC58F}"
+									TextColor="{AppThemeBinding Light=#8A3D12, Dark={StaticResource White}}"
 									SemanticProperties.Description="Important reminder" />
 							</VerticalStackLayout>
 							<Button

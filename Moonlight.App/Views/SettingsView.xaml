@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+	x:Class="Moonlight.App.Views.SettingsView"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:viewModels="clr-namespace:Moonlight.App.ViewModels"
+	x:DataType="viewModels:SettingsViewModel"
+	Title="Settings"
+	Background="{AppThemeBinding Light={StaticResource ThemeLightBackground}, Dark={StaticResource ThemeDarkBackground}}">
+	<Grid Padding="20,18" RowDefinitions="Auto,*">
+		<VerticalStackLayout Spacing="14">
+			<Label
+				Text="Appearance"
+				FontAttributes="Bold"
+				FontSize="28"
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
+				SemanticProperties.HeadingLevel="Level1" />
+			<Border
+				Padding="16"
+				Background="{AppThemeBinding Light={StaticResource ThemeLightSurface}, Dark={StaticResource ThemeDarkSurface}}"
+				Stroke="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource ThemeDarkAccent}}"
+				StrokeShape="RoundRectangle 16">
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+					<VerticalStackLayout Spacing="4" VerticalOptions="Center">
+						<Label
+							x:Name="DarkModeLabel"
+							Text="Dark mode"
+							FontAttributes="Bold"
+							FontSize="18"
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
+						<Label
+							Text="Use the dark color scheme"
+							FontSize="15"
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+					</VerticalStackLayout>
+					<Switch
+						Grid.Column="1"
+						AutomationId="DarkModeSwitch"
+						IsToggled="{Binding IsDarkMode}"
+						SemanticProperties.Description="Dark mode"
+						OnColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource ThemeDarkAccent}}"
+						ThumbColor="{StaticResource White}"
+						VerticalOptions="Center" />
+				</Grid>
+			</Border>
+		</VerticalStackLayout>
+	</Grid>
+</ContentPage>

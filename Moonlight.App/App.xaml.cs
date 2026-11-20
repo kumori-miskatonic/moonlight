@@ -1,17 +1,20 @@
-﻿namespace Moonlight.App;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Moonlight.App;
 
 public partial class App : Application
 {
-	private readonly Views.RemindersView _remindersView;
+	private readonly IServiceProvider _services;
 
-	public App(Views.RemindersView remindersView)
+	public App(IServiceProvider services, Services.IThemeService themeService)
 	{
 		InitializeComponent();
-		_remindersView = remindersView;
+		_services = services;
+		UserAppTheme = themeService.IsDarkMode ? AppTheme.Dark : AppTheme.Light;
 	}
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(_remindersView);
+		return new Window(_services.GetRequiredService<AppShell>());
 	}
 }
