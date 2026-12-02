@@ -3,7 +3,7 @@ using Moonlight.App.ViewModels;
 
 namespace Moonlight.App.Views;
 
-public partial class RemindersView : ContentPage
+public partial class RemindersView : ContentView
 {
 	private readonly RemindersViewModel _viewModel;
 
@@ -14,11 +14,7 @@ public partial class RemindersView : ContentPage
 		BindingContext = viewModel;
 	}
 
-	protected override async void OnAppearing()
-	{
-		base.OnAppearing();
-		await _viewModel.LoadRemindersCommand.ExecuteAsync(null);
-	}
+	public Task LoadRemindersAsync() => _viewModel.LoadRemindersCommand.ExecuteAsync(null);
 
 	private async void OnReminderCheckedChanged(object? sender, CheckedChangedEventArgs e)
 	{
@@ -28,8 +24,4 @@ public partial class RemindersView : ContentPage
 		}
 	}
 
-	private async void OnSettingsClicked(object? sender, EventArgs e)
-	{
-		await Shell.Current.GoToAsync(nameof(SettingsView));
-	}
 }

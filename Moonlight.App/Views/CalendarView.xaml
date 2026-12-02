@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+	x:Class="Moonlight.App.Views.CalendarView"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	x:DataType="CalendarViewModel"
+	Background="{AppThemeBinding Light={StaticResource ThemeLightBackground}, Dark={StaticResource ThemeDarkBackground}}">
+	<Grid Padding="20,18" RowDefinitions="Auto,Auto,Auto,270,Auto,Auto,*" RowSpacing="10">
+		<VerticalStackLayout Grid.Row="0" Spacing="4">
+			<Label
+				Text="Calendar"
+				FontAttributes="Bold"
+				FontSize="32"
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
+				SemanticProperties.HeadingLevel="Level1" />
+			<Label
+				Text="See what you have planned."
+				FontSize="16"
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+		</VerticalStackLayout>
+
+		<Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+			<Button
+				AutomationId="PreviousMonthButton"
+				Text="‹"
+				FontSize="24"
+				Padding="8,0"
+				MinimumWidthRequest="44"
+				MinimumHeightRequest="44"
+				Command="{Binding PreviousMonthCommand}"
+				SemanticProperties.Description="Previous month" />
+			<Label
+				Grid.Column="1"
+				Text="{Binding MonthTitle}"
+				FontAttributes="Bold"
+				FontSize="20"
+				HorizontalTextAlignment="Center"
+				VerticalTextAlignment="Center"
+				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
+			<Button
+				Grid.Column="2"
+				AutomationId="NextMonthButton"
+				Text="›"
+				FontSize="24"
+				Padding="8,0"
+				MinimumWidthRequest="44"
+				MinimumHeightRequest="44"
+				Command="{Binding NextMonthCommand}"
+				SemanticProperties.Description="Next month" />
+		</Grid>
+
+		<Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="2">
+			<Label Text="Sun" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			<Label Grid.Column="1" Text="Mon" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			<Label Grid.Column="2" Text="Tue" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			<Label Grid.Column="3" Text="Wed" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			<Label Grid.Column="4" Text="Thu" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			<Label Grid.Column="5" Text="Fri" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			<Label Grid.Column="6" Text="Sat" HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+		</Grid>
+
+		<CollectionView
+			Grid.Row="3"
+			AutomationId="CalendarDays"
+			HeightRequest="270"
+			ItemsSource="{Binding Days}"
+			SelectionMode="None">
+			<CollectionView.ItemsLayout>
+				<GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="2" VerticalItemSpacing="2" />
+			</CollectionView.ItemsLayout>
+			<CollectionView.ItemTemplate>
+				<DataTemplate x:DataType="CalendarDay">
+					<Border
+						HeightRequest="42"
+						Padding="0"
+						Background="{AppThemeBinding Light={StaticResource ThemeLightSurface}, Dark={StaticResource ThemeDarkSurface}}"
+						Stroke="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource ThemeDarkAccent}}"
+						StrokeShape="RoundRectangle 10">
+						<Border.Triggers>
+							<DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+								<Setter Property="Background" Value="{StaticResource Primary}" />
+								<Setter Property="Stroke" Value="{StaticResource Primary}" />
+							</DataTrigger>
+						</Border.Triggers>
+						<Grid RowDefinitions="*,Auto" Padding="0,2">
+							<Button
+								Grid.RowSpan="2"
+								Text="{Binding DayNumber}"
+								Background="Transparent"
+								TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
+								FontSize="14"
+								Padding="0"
+								MinimumWidthRequest="0"
+								MinimumHeightRequest="0"
+								Clicked="OnCalendarDayClicked"
+								SemanticProperties.Description="{Binding Date, StringFormat='{0:D}'}">
+								<Button.Triggers>
+									<DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+										<Setter Property="TextColor" Value="{StaticResource White}" />
+									</DataTrigger>
+									<DataTrigger TargetType="Button" Binding="{Binding IsCurrentMonth}" Value="False">
+										<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource Gray200}}" />
+									</DataTrigger>
+								</Button.Triggers>
+							</Button>
+							<Label
+								Grid.Row="1"
+								Text="•"
+								IsVisible="{Binding HasReminders}"
+								FontSize="10"
+								HorizontalTextAlignment="Center"
+								TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource ThemeDarkAccent}}"
+								InputTransparent="True" />
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+
+		<Label
+			Grid.Row="4"
+			Text="{Binding SelectedDateTitle}"
+			FontAttributes="Bold"
+			FontSize="21"
+			TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
+			SemanticProperties.HeadingLevel="Level2" />
+		<Label
+			Grid.Row="5"
+			Text="{Binding StatusMessage}"
+			FontSize="14"
+			TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+
+		<CollectionView
+			Grid.Row="6"
+			AutomationId="SelectedDayReminders"
+			ItemsSource="{Binding SelectedDayReminders}"
+			SelectionMode="None">
+			<CollectionView.EmptyView>
+				<Label
+					Text="No reminders for this day."
+					HorizontalTextAlignment="Center"
+					VerticalTextAlignment="Center"
+					FontSize="16"
+					TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+			</CollectionView.EmptyView>
+			<CollectionView.ItemTemplate>
+				<DataTemplate x:DataType="Reminder">
+					<Border
+						Margin="0,0,0,8"
+						Padding="12"
+						Background="{AppThemeBinding Light={StaticResource ThemeLightSurface}, Dark={StaticResource ThemeDarkSurface}}"
+						Stroke="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource ThemeDarkAccent}}"
+						StrokeShape="RoundRectangle 14">
+						<Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+							<VerticalStackLayout Spacing="3">
+								<Label
+									Text="{Binding Text}"
+									FontAttributes="Bold"
+									FontSize="17"
+									TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
+								<Label
+									Text="{Binding Due, StringFormat='{0:t}'}"
+									FontSize="14"
+									TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+							</VerticalStackLayout>
+							<Label
+								Grid.Column="1"
+								Text="Done"
+								IsVisible="{Binding IsCompleted}"
+								FontSize="14"
+								VerticalTextAlignment="Center"
+								TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+	</Grid>
+</ContentView>

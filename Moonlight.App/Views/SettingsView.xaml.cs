@@ -2,7 +2,7 @@ using Moonlight.App.ViewModels;
 
 namespace Moonlight.App.Views;
 
-public partial class SettingsView : ContentPage
+public partial class SettingsView : ContentView
 {
 	public SettingsView(SettingsViewModel viewModel)
 	{

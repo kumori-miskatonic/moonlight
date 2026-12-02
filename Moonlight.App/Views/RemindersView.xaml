@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
+<ContentView
 	x:Class="Moonlight.App.Views.RemindersView"
 	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
 	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 	x:DataType="RemindersViewModel"
-	Title="Reminders"
 	Background="{AppThemeBinding Light={StaticResource ThemeLightBackground}, Dark={StaticResource ThemeDarkBackground}}">
-	<ContentPage.ToolbarItems>
-		<ToolbarItem Text="Settings" Order="Primary" Clicked="OnSettingsClicked" />
-	</ContentPage.ToolbarItems>
 	<Grid
 		Padding="20,18"
 		RowDefinitions="Auto,Auto,Auto,*"
@@ -188,4 +184,4 @@
 			</CollectionView.ItemTemplate>
 		</CollectionView>
 	</Grid>
-</ContentPage>
+</ContentView>

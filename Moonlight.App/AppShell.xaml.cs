@@ -2,15 +2,15 @@
 
 public partial class AppShell : Shell
 {
-	public AppShell(Views.RemindersView remindersView)
+	public AppShell(MainPage mainPage)
 	{
 		InitializeComponent();
-		Routing.RegisterRoute(nameof(Views.SettingsView), typeof(Views.SettingsView));
+
+		FlyoutBehavior = FlyoutBehavior.Disabled;
+		Shell.SetNavBarIsVisible(mainPage, false);
 		Items.Add(new ShellContent
 		{
-			Title = "Reminders",
-			Route = "Reminders",
-			Content = remindersView
+			Content = mainPage
 		});
 	}
 }
