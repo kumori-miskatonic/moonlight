@@ -10,12 +10,12 @@
 			<Label
 				Text="Calendar"
 				FontAttributes="Bold"
-				FontSize="32"
+				FontSize="{DynamicResource FontSize32}"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 				SemanticProperties.HeadingLevel="Level1" />
 			<Label
 				Text="See what you have planned."
-				FontSize="16"
+				FontSize="{DynamicResource FontSize16}"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 		</VerticalStackLayout>
 
@@ -23,7 +23,7 @@
 			<Button
 				AutomationId="PreviousMonthButton"
 				Text="‹"
-				FontSize="24"
+				FontSize="{DynamicResource FontSize24}"
 				Padding="8,0"
 				MinimumWidthRequest="44"
 				MinimumHeightRequest="44"
@@ -33,7 +33,7 @@
 				Grid.Column="1"
 				Text="{Binding MonthTitle}"
 				FontAttributes="Bold"
-				FontSize="20"
+				FontSize="{DynamicResource FontSize20}"
 				HorizontalTextAlignment="Center"
 				VerticalTextAlignment="Center"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
@@ -41,7 +41,7 @@
 				Grid.Column="2"
 				AutomationId="NextMonthButton"
 				Text="›"
-				FontSize="24"
+				FontSize="{DynamicResource FontSize24}"
 				Padding="8,0"
 				MinimumWidthRequest="44"
 				MinimumHeightRequest="44"
@@ -88,7 +88,7 @@
 								Text="{Binding DayNumber}"
 								Background="Transparent"
 								TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
-								FontSize="14"
+								FontSize="{DynamicResource FontSize14}"
 								Padding="0"
 								MinimumWidthRequest="0"
 								MinimumHeightRequest="0"
@@ -107,7 +107,7 @@
 								Grid.Row="1"
 								Text="•"
 								IsVisible="{Binding HasReminders}"
-								FontSize="10"
+								FontSize="{DynamicResource FontSize10}"
 								HorizontalTextAlignment="Center"
 								TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource ThemeDarkAccent}}"
 								InputTransparent="True" />
@@ -121,13 +121,13 @@
 			Grid.Row="4"
 			Text="{Binding SelectedDateTitle}"
 			FontAttributes="Bold"
-			FontSize="21"
+			FontSize="{DynamicResource FontSize21}"
 			TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 			SemanticProperties.HeadingLevel="Level2" />
 		<Label
 			Grid.Row="5"
 			Text="{Binding StatusMessage}"
-			FontSize="14"
+			FontSize="{DynamicResource FontSize14}"
 			TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 
 		<CollectionView
@@ -140,7 +140,7 @@
 					Text="No reminders for this day."
 					HorizontalTextAlignment="Center"
 					VerticalTextAlignment="Center"
-					FontSize="16"
+					FontSize="{DynamicResource FontSize16}"
 					TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 			</CollectionView.EmptyView>
 			<CollectionView.ItemTemplate>
@@ -156,18 +156,18 @@
 								<Label
 									Text="{Binding Text}"
 									FontAttributes="Bold"
-									FontSize="17"
+									FontSize="{DynamicResource FontSize17}"
 									TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
 								<Label
 									Text="{Binding Due, StringFormat='{0:t}'}"
-									FontSize="14"
+									FontSize="{DynamicResource FontSize14}"
 									TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 							</VerticalStackLayout>
 							<Label
 								Grid.Column="1"
 								Text="Done"
 								IsVisible="{Binding IsCompleted}"
-								FontSize="14"
+								FontSize="{DynamicResource FontSize14}"
 								VerticalTextAlignment="Center"
 								TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 						</Grid>

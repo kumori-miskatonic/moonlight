@@ -3,7 +3,7 @@ using Moonlight.App.Models;
 
 namespace Moonlight.App.Data;
 
-public sealed class SQLiteDatabase
+public sealed class SQLiteDatabase : IAsyncDisposable
 {
     private readonly SQLiteAsyncConnection _database;
     private readonly Task _initialization;
@@ -41,5 +41,11 @@ public sealed class SQLiteDatabase
     {
         await _initialization;
         return await _database.DeleteAsync(reminder);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await _initialization;
+        await _database.CloseAsync();
     }
 }

@@ -13,12 +13,12 @@
 			<Label
 				Text="Reminders"
 				FontAttributes="Bold"
-				FontSize="32"
+				FontSize="{DynamicResource FontSize32}"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 				SemanticProperties.HeadingLevel="Level1" />
 			<Label
 				Text="One step at a time. Allow notifications for timed alerts on this device."
-				FontSize="16"
+				FontSize="{DynamicResource FontSize16}"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 		</VerticalStackLayout>
 
@@ -32,7 +32,7 @@
 				<Label
 					Text="Add a reminder"
 					FontAttributes="Bold"
-					FontSize="21"
+					FontSize="{DynamicResource FontSize21}"
 					TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 					SemanticProperties.HeadingLevel="Level2" />
 				<Entry
@@ -40,7 +40,7 @@
 					Text="{Binding DraftText, Mode=TwoWay}"
 					Placeholder="What would you like to remember?"
 					MaxLength="300"
-					FontSize="18"
+					FontSize="{DynamicResource FontSize18}"
 					PlaceholderColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}"
 					ReturnType="Done"
 					SemanticProperties.Description="Reminder details" />
@@ -48,24 +48,24 @@
 					<VerticalStackLayout Spacing="4">
 						<Label
 							Text="Date"
-							FontSize="15"
+							FontSize="{DynamicResource FontSize15}"
 							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 						<DatePicker
 							AutomationId="ReminderDatePicker"
 							Date="{Binding DueDate}"
-							FontSize="17"
+							FontSize="{DynamicResource FontSize17}"
 							Format="ddd, MMM d"
 							SemanticProperties.Description="Reminder date" />
 					</VerticalStackLayout>
 					<VerticalStackLayout Grid.Column="1" Spacing="4">
 						<Label
 							Text="Time"
-							FontSize="15"
+							FontSize="{DynamicResource FontSize15}"
 							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 						<TimePicker
 							AutomationId="ReminderTimePicker"
 							Time="{Binding DueTime}"
-							FontSize="17"
+							FontSize="{DynamicResource FontSize17}"
 							SemanticProperties.Description="Reminder time" />
 					</VerticalStackLayout>
 				</Grid>
@@ -76,7 +76,7 @@
 							SemanticProperties.Description="Mark this reminder as important" />
 						<Label
 							Text="Important"
-							FontSize="16"
+							FontSize="{DynamicResource FontSize16}"
 							VerticalTextAlignment="Center"
 							TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
 					</HorizontalStackLayout>
@@ -85,7 +85,7 @@
 						AutomationId="AddReminderButton"
 						Text="Add reminder"
 						FontAttributes="Bold"
-						FontSize="16"
+						FontSize="{DynamicResource FontSize16}"
 						MinimumHeightRequest="52"
 						Padding="18,12"
 						Command="{Binding AddReminderCommand}" />
@@ -97,7 +97,7 @@
 			<Label
 				AutomationId="ReminderStatus"
 				Text="{Binding StatusMessage}"
-				FontSize="15"
+				FontSize="{DynamicResource FontSize15}"
 				VerticalTextAlignment="Center"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 			<ActivityIndicator
@@ -121,12 +121,12 @@
 					<Label
 						Text="Nothing on your list yet"
 						FontAttributes="Bold"
-						FontSize="21"
+						FontSize="{DynamicResource FontSize21}"
 						HorizontalTextAlignment="Center"
 						TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
 					<Label
 						Text="Add a reminder above. You can change it or mark it done anytime."
-						FontSize="16"
+						FontSize="{DynamicResource FontSize16}"
 						HorizontalTextAlignment="Center"
 						TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 				</VerticalStackLayout>
@@ -150,26 +150,26 @@
 								<Label
 									Text="{Binding Text}"
 									FontAttributes="Bold"
-									FontSize="18"
+									FontSize="{DynamicResource FontSize18}"
 									LineBreakMode="WordWrap"
 									TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 									SemanticProperties.HeadingLevel="Level3" />
 								<Label
 									Text="{Binding Due, StringFormat='Due {0:g}'}"
-									FontSize="15"
+									FontSize="{DynamicResource FontSize15}"
 									TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 								<Label
 									Text="Important"
 									IsVisible="{Binding IsImportant}"
 									FontAttributes="Bold"
-									FontSize="14"
+									FontSize="{DynamicResource FontSize14}"
 									TextColor="{AppThemeBinding Light=#8A3D12, Dark={StaticResource White}}"
 									SemanticProperties.Description="Important reminder" />
 							</VerticalStackLayout>
 							<Button
 								Grid.Column="2"
 								Text="Delete"
-								FontSize="14"
+								FontSize="{DynamicResource FontSize14}"
 								Padding="10,8"
 								Background="#8A2635"
 								TextColor="White"

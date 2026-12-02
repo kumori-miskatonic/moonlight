@@ -11,7 +11,7 @@
 			<Label
 				Text="Appearance"
 				FontAttributes="Bold"
-				FontSize="28"
+				FontSize="{DynamicResource FontSize28}"
 				TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
 				SemanticProperties.HeadingLevel="Level1" />
 			<Border
@@ -25,11 +25,11 @@
 							x:Name="DarkModeLabel"
 							Text="Dark mode"
 							FontAttributes="Bold"
-							FontSize="18"
+							FontSize="{DynamicResource FontSize18}"
 							TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}" />
 						<Label
 							Text="Use the dark color scheme"
-							FontSize="15"
+							FontSize="{DynamicResource FontSize15}"
 							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
 					</VerticalStackLayout>
 					<Switch
@@ -41,6 +41,49 @@
 						ThumbColor="{StaticResource White}"
 						VerticalOptions="Center" />
 				</Grid>
+			</Border>
+			<Border
+				Padding="16"
+				Background="{AppThemeBinding Light={StaticResource ThemeLightSurface}, Dark={StaticResource ThemeDarkSurface}}"
+				Stroke="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource ThemeDarkAccent}}"
+				StrokeShape="RoundRectangle 16">
+				<VerticalStackLayout Spacing="10">
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+						<Label
+							Text="Font size"
+							FontAttributes="Bold"
+							FontSize="{DynamicResource FontSize18}"
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
+							VerticalTextAlignment="Center" />
+						<Label
+							Grid.Column="1"
+							Text="{Binding FontScale, StringFormat='{0:P0}'}"
+							FontSize="{DynamicResource FontSize16}"
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightText}, Dark={StaticResource White}}"
+							VerticalTextAlignment="Center" />
+					</Grid>
+					<Slider
+						AutomationId="FontSizeSlider"
+						Minimum="0.8"
+						Maximum="1.5"
+						Value="{Binding FontScale, Mode=TwoWay}"
+						MinimumTrackColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource ThemeDarkAccent}}"
+						MaximumTrackColor="{AppThemeBinding Light={StaticResource ThemeLightBorder}, Dark={StaticResource Gray500}}"
+						ThumbColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource ThemeDarkAccent}}"
+						SemanticProperties.Description="Adjust app font size from 80 to 150 percent" />
+					<Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+						<Label
+							Text="Smaller"
+							FontSize="{DynamicResource FontSize14}"
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+						<Label
+							Grid.Column="1"
+							Text="Larger"
+							FontSize="{DynamicResource FontSize14}"
+							HorizontalTextAlignment="End"
+							TextColor="{AppThemeBinding Light={StaticResource ThemeLightMutedText}, Dark={StaticResource White}}" />
+					</Grid>
+				</VerticalStackLayout>
 			</Border>
 		</VerticalStackLayout>
 	</Grid>

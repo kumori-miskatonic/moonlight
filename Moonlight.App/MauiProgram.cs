@@ -32,6 +32,7 @@ public static class MauiProgram
 		var databasePath = Path.Combine(FileSystem.AppDataDirectory, "moonlight.db3");
 		builder.Services.AddSingleton(_ => new SQLiteDatabase(databasePath));
 		builder.Services.AddSingleton<Services.IThemeService, Services.ThemeService>();
+		builder.Services.AddSingleton<FontSizeService>();
 		builder.Services.AddSingleton<IReminderNotificationService, ReminderNotificationService>();
 		builder.Services.AddTransient<RemindersViewModel>();
 		builder.Services.AddTransient<RemindersView>();
